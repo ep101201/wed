@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation - Fian & Putri</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Futuristic Background Effects */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(139, 38, 53, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(199, 62, 71, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(255, 255, 255, 0.05) 0%, transparent 30%);
+            animation: cosmicShift 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        @keyframes cosmicShift {
+            0%, 100% { 
+                transform: rotate(0deg) scale(1); 
+                filter: hue-rotate(0deg);
+            }
+            33% { 
+                transform: rotate(2deg) scale(1.02); 
+                filter: hue-rotate(60deg);
+            }
+            66% { 
+                transform: rotate(-1deg) scale(0.98); 
+                filter: hue-rotate(-30deg);
+            }
+        }
+
+        /* Particle System */
+        .particle-system {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(45deg, #8b2635, #c73e47, #ffffff);
+            border-radius: 50%;
+            animation: particleFloat 15s linear infinite;
+            box-shadow: 0 0 10px rgba(199, 62, 71, 0.5);
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0px) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) translateX(10px) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(10vh) translateX(-10px) scale(1);
+            }
+            100% {
+                transform: translateY(-10vh) translateX(20px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            background: rgba(10, 10, 10, 0.3);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Loading Screen */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: all 1s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.8);
+        }
+
+        .loading-heart {
+            font-size: 4rem;
+            animation: heartbeat 1s ease-in-out infinite, heartGlow 2s ease-in-out infinite alternate, holographicShift 3s linear infinite;
+            filter: drop-shadow(0 0 20px #c73e47);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes heartGlow {
+            0% { 
+                filter: drop-shadow(0 0 20px #c73e47) drop-shadow(0 0 40px #8b2635);
+                text-shadow: 0 0 30px #fff;
+            }
+            100% { 
+                filter: drop-shadow(0 0 40px #c73e47) drop-shadow(0 0 80px #8b2635);
+                text-shadow: 0 0 50px #fff;
+            }
+        }
+
+        @keyframes holographicShift {
+            0% { filter: hue-rotate(0deg) brightness(1); }
+            25% { filter: hue-rotate(90deg) brightness(1.2); }
+            50% { filter: hue-rotate(180deg) brightness(1.1); }
+            75% { filter: hue-rotate(270deg) brightness(1.3); }
+            100% { filter: hue-rotate(360deg) brightness(1); }
+        }
+
+        /* Cover Section */
+        .cover {
+            background: linear-gradient(135deg, rgba(139, 38, 53, 0.9), rgba(199, 62, 71, 0.9));
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%),
+                radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: scanlineEffect 4s linear infinite;
+        }
+
+        @keyframes scanlineEffect {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+
+        .cover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255,255,255,0.03) 2px,
+                    rgba(255,255,255,0.03) 4px
+                );
+            animation: dataStream 2s linear infinite;
+        }
+
+        @keyframes dataStream {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(20px); }
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .date-header {
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: glitchText 3s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        @keyframes glitchText {
+            0%, 90%, 100% { 
+                text-shadow: 0 0 10px rgba(255,255,255,0.5);
+                transform: translateX(0);
+            }
+            95% { 
+                text-shadow: 0 0 10px rgba(255,255,255,0.5), 2px 0 #ff0080, -2px 0 #00ffff;
+                transform: translateX(2px);
+            }
+            97% { 
+                text-shadow: 0 0 10px rgba(255,255,255,0.5), -2px 0 #ff0080, 2px 0 #00ffff;
+                transform: translateX(-2px);
+            }
+        }
+
+        .couple-names {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            text-shadow: 
+                0 0 20px rgba(255,255,255,0.5),
+                0 0 40px #c73e47,
+                0 0 60px #8b2635;
+            animation: fadeInUp 1s ease-out, neonPulse 2s ease-in-out infinite alternate;
+            position: relative;
+        }
+
+        .couple-names::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #fff, #c73e47, #fff, transparent);
+            transform: translateX(-50%);
+            animation: lineExpand 2s ease-out 0.5s forwards, energyFlow 3s linear infinite;
+            box-shadow: 0 0 10px #c73e47;
+        }
+
+        @keyframes neonPulse {
+            0% { 
+                text-shadow: 
+                    0 0 20px rgba(255,255,255,0.5),
+                    0 0 40px #c73e47,
+                    0 0 60px #8b2635;
+            }
+            100% { 
+                text-shadow: 
+                    0 0 30px rgba(255,255,255,0.8),
+                    0 0 60px #c73e47,
+                    0 0 90px #8b2635,
+                    0 0 120px #ff1744;
+            }
+        }
+
+        @keyframes lineExpand {
+            0% { width: 0; }
+            100% { width: 250px; }
+        }
+
+        @keyframes energyFlow {
+            0%, 100% { box-shadow: 0 0 10px #c73e47, 0 0 20px #8b2635; }
+            50% { box-shadow: 0 0 20px #c73e47, 0 0 40px #8b2635, 0 0 60px #ff1744; }
+        }
+
+        .wedding-text {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.5s both, letterSpacing 4s ease-in-out infinite;
+        }
+
+        @keyframes letterSpacing {
+            0%, 100% { letter-spacing: 2px; }
+            50% { letter-spacing: 4px; }
+        }
+
+        .open-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid #c73e47;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(199, 62, 71, 0.3);
+        }
+
+        .open-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
+        }
+
+        .open-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .open-btn:hover {
+            background: linear-gradient(45deg, #c73e47, #8b2635);
+            color: white;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 
+                0 10px 25px rgba(0,0,0,0.3),
+                0 0 30px rgba(199, 62, 71, 0.5),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+            border-color: #fff;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            display: none;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        /* Couple Photos */
+        .couple-photos {
+            background: rgba(10, 10, 10, 0.8);
+            padding: 60px 20px;
+        }
+
+        .couple-photos h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #c73e47;
+            margin-bottom: 50px;
+            text-shadow: 0 0 20px rgba(199, 62, 71, 0.5);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 20px rgba(199, 62, 71, 0.5); }
+            100% { text-shadow: 0 0 40px rgba(199, 62, 71, 0.8), 0 0 60px rgba(255, 255, 255, 0.3); }
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .photo-item {
+            text-align: center;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(199, 62, 71, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(199, 62, 71, 0.1));
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .photo-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .photo-item:hover::before {
+            left: 100%;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-15px) rotateY(5deg);
+            box-shadow: 0 20px 40px rgba(199, 62, 71, 0.4);
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(199, 62, 71, 0.2));
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(199, 62, 71, 0.2));
+            border-radius: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(199, 62, 71, 0.3);
+        }
+
+        .photo-placeholder::before {
+            content: '📸';
+            font-size: 4rem;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.5;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 10px rgba(199, 62, 71, 0.5));
+        }
+
+        .photo-item:hover .photo-placeholder::before {
+            transform: translate(-50%, -50%) scale(1.2) rotate(10deg);
+            opacity: 0.8;
+            filter: drop-shadow(0 0 20px rgba(199, 62, 71, 0.8));
+        }
+
+        /* Enhanced Location Section with Google Maps */
+        .location {
+            background: rgba(10, 10, 10, 0.9);
+            padding: 60px 20px;
+        }
+
+        .location h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #c73e47;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(199, 62, 71, 0.5);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .location-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(199, 62, 71, 0.1));
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(199, 62, 71, 0.3);
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(199, 62, 71, 0.3);
+            backdrop-filter: blur(15px);
+        }
+
+        .location-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(199, 62, 71, 0.1), transparent);
+            animation: rotate 8s linear infinite;
+        }
+
+        .location-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(199, 62, 71, 0.4);
+        }
+
+        .location-name {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(199, 62, 71, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .location-address {
+            font-size: 16px;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Google Maps Integration */
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 
+                0 10px 25px rgba(199, 62, 71, 0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            border: 2px solid rgba(199, 62, 71, 0.5);
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: saturate(1.2) contrast(1.1) hue-rotate(10deg);
+        }
+
+        .directions-btn {
+            background: linear-gradient(45deg, #c73e47, #8b2635);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 5px 15px rgba(199, 62, 71, 0.4),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        .directions-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
+        }
+
+        .directions-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .directions-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 8px 20px rgba(199, 62, 71, 0.5),
+                0 0 30px rgba(199, 62, 71, 0.3),
+                inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+
+        /* Timeline with futuristic effects */
+        .timeline {
+            background: rgba(10, 10, 10, 0.8);
+            padding: 60px 20px;
+        }
+
+        .timeline h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #c73e47;
+            margin-bottom: 50px;
+            text-shadow: 0 0 20px rgba(199, 62, 71, 0.5);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .timeline-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #c73e47, #8b2635, #c73e47);
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(199, 62, 71, 0.5);
+            animation: timelineGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes timelineGlow {
+            0% { box-shadow: 0 0 10px rgba(199, 62, 71, 0.5); }
+            100% { box-shadow: 0 0 20px rgba(199, 62, 71, 0.8), 0 0 30px rgba(199, 62, 71, 0.3); }
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: slideInLeft 1s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(even) {
+            animation: slideInRight 1s ease-out forwards;
+        }
+
+        .timeline-content {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(199, 62, 71, 0.1));
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(199, 62, 71, 0.3);
+            position: relative;
+            width: 45%;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(199, 62, 71, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(199, 62, 71, 0.4);
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(199, 62, 71, 0.2));
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #c73e47, #8b2635);
+            border: 4px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 
+                0 3px 10px rgba(199, 62, 71, 0.5),
+                0 0 20px rgba(199, 62, 71, 0.3);
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 3px 10px rgba(199, 62, 71, 0.5),
+                    0 0 20px rgba(199, 62, 71, 0.3);
+            }
+            50% { 
+                box-shadow: 
+                    0 3px 10px rgba(199, 62, 71, 0.8),
+                    0 0 30px rgba(199, 62, 71, 0.6),
+                    0 0 40px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        /* Event Details with enhanced effects */
+        .event-details {
+            background: rgba(10, 10, 10, 0.9);
+            padding: 60px 20px;
+        }
+
+        .event-details h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #c73e47;
+            margin-bottom: 50px;
+            text-shadow: 0 0 20px rgba(199, 62, 71, 0.5);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .events-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, rgba(199, 62, 71, 0.9), rgba(139, 38, 53, 0.9));
+            color: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(199, 62, 71, 0.4);
+            transform: translateY(30px);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: rotate 6s linear infinite;
+        }
+
+        .event-card:hover {
+            transform: translateY(0) scale(1.02);
+            box-shadow: 
+                0 25px 50px rgba(199, 62, 71, 0.5),
+                0 0 40px rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .countdown {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 60px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(199, 62, 71, 0.3);
+        }
+
+        .countdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .countdown-item:hover::before {
+            left: 100%;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 6px 20px rgba(199, 62, 71, 0.4);
+        }
+
+        .countdown-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+            animation: countPulse 1s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        /* RSVP Section */
+        .rsvp {
+            background: rgba(10, 10, 10, 0.8);
+            padding: 60px 20px;
+        }
+
+        .rsvp h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #c73e47;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(199, 62, 71, 0.5);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .rsvp-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(199, 62, 71, 0.1));
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(199, 62, 71, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(199, 62, 71, 0.3);
+            backdrop-filter: blur(15px);
+        }
+
+        .rsvp-form::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(199, 62, 71, 0.1), transparent);
+            animation: formShimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes formShimmer {
+            0%, 100% { transform: translateX(0) translateY(0) rotate(45deg); }
+            50% { transform: translateX(20px) translateY(-20px) rotate(45deg); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(199, 62, 71, 0.3);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(5px);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #c73e47;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(199, 62, 71, 0.3);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #fff;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+            text-shadow: 0 0 10px rgba(199, 62, 71, 0.3);
+        }
+
+        .form-group:hover label {
+            transform: translateY(-2px);
+            color: #c73e47;
+            text-shadow: 0 0 15px rgba(199, 62, 71, 0.5);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #c73e47, #8b2635);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(199, 62, 71, 0.4);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
+        }
+
+        .submit-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(199, 62, 71, 0.5);
+        }
+
+        /* Gift Info */
+        .gift-info {
+            background: linear-gradient(135deg, rgba(199, 62, 71, 0.9), rgba(139, 38, 53, 0.9));
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .gift-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .gift-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .gift-message {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .bank-info {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .bank-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .bank-info:hover::before {
+            left: 100%;
+        }
+
+        .bank-info:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+        }
+
+        .bank-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .account-number {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .account-name {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .copy-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .copy-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Thank You */
+        .thank-you {
+            background: rgba(10, 10, 10, 0.9);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thank-you::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(199, 62, 71, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 38, 53, 0.2) 0%, transparent 50%);
+            animation: backgroundShift 10s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .thank-you h2 {
+            font-size: 3rem;
+            color: #c73e47;
+            margin-bottom: 30px;
+            font-weight: 300;
+            text-shadow: 0 0 20px rgba(199, 62, 71, 0.5);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+            position: relative;
+            z-index: 1;
+        }
+
+        .thank-you-message {
+            font-size: 18px;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .couple-signature {
+            font-size: 1.5rem;
+            color: #c73e47;
+            font-style: italic;
+            text-shadow: 0 0 10px rgba(199, 62, 71, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(199, 62, 71, 0.5);
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 2px 10px rgba(199, 62, 71, 0.3);
+        }
+
+        .nav-dot::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(199, 62, 71, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-dot:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .nav-dot.active {
+            background: #c73e47;
+            transform: scale(1.2);
+            box-shadow: 0 0 20px rgba(199, 62, 71, 0.8);
+        }
+
+        .nav-dot.active::before {
+            transform: translate(-50%, -50%) scale(1);
+            border-color: #c73e47;
+        }
+
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: linear-gradient(45deg, rgba(199, 62, 71, 0.9), rgba(139, 38, 53, 0.9));
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(199, 62, 71, 0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .music-control::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 2px solid rgba(199, 62, 71, 0.6);
+            border-radius: 50%;
+            transform: scale(1);
+            animation: ripple 2s infinite;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            background: linear-gradient(45deg, #c73e47, #8b2635);
+            box-shadow: 0 6px 20px rgba(199, 62, 71, 0.6);
+        }
+
+        .music-control.playing {
+            animation: musicPulse 1s ease-in-out infinite alternate;
+        }
+
+        .music-control.playing::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            animation: musicRing 1.5s ease-out infinite;
+        }
+
+        @keyframes musicRing {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes musicPulse {
+            from { box-shadow: 0 0 20px rgba(199, 62, 71, 0.5); }
+            to { box-shadow: 0 0 30px rgba(199, 62, 71, 0.8); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .couple-names {
+                font-size: 2.5rem;
+            }
+
+            .timeline-container::before {
+                left: 30px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .events-container {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown {
+                gap: 10px;
+            }
+
+            .nav-dots {
+                display: none;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+        }
+
+        /* Additional Animation Keyframes */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes countPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Guest Responses Styling */
+        #guestResponses {
+            margin-top: 40px;
+        }
+
+        #guestResponses h3 {
+            color: #c73e47;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(199, 62, 71, 0.3);
+        }
+
+        #responsesList {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        #responsesList::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #responsesList::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+        }
+
+        #responsesList::-webkit-scrollbar-thumb {
+            background: rgba(199, 62, 71, 0.5);
+            border-radius: 3px;
+        }
+
+        #responsesList::-webkit-scrollbar-thumb:hover {
+            background: rgba(199, 62, 71, 0.7);
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: all 1s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.8);
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle System -->
+    <div class="particle-system" id="particleSystem"></div>
+
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loading-heart">
+            <svg width="120" height="120" viewBox="0 0 200 200" style="filter: drop-shadow(0 0 20px #2d8659);">
+                <defs>
+                    <linearGradient id="ptrsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#2d8659;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#3fa66f;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#4bc47a;stop-opacity:1" />
+                    </linearGradient>
+                    <filter id="texture">
+                        <feTurbulence baseFrequency="0.9" numOctaves="4" result="noise"/>
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/>
+                    </filter>
+                </defs>
+                
+                <!-- Main organic blob shape -->
+                <path d="M40 40 
+                         Q20 30, 30 50 
+                         Q40 70, 20 80
+                         Q10 100, 30 110
+                         Q40 130, 20 140
+                         Q10 160, 40 165
+                         Q70 170, 90 160
+                         Q120 150, 140 160
+                         Q170 165, 180 140
+                         Q190 120, 170 100
+                         Q180 80, 160 70
+                         Q180 50, 160 40
+                         Q140 20, 120 30
+                         Q100 25, 80 30
+                         Q60 35, 40 40 Z" 
+                      fill="url(#ptrsGradient)" 
+                      filter="url(#texture)"
+                      opacity="0.9"/>
+                
+                <!-- Letter P (top left) -->
+                <path d="M45 55
+                         Q35 50, 40 65
+                         Q50 75, 65 70
+                         Q75 65, 70 55
+                         Q65 45, 50 50
+                         Q40 55, 45 55" 
+                      fill="#e8e8e8" opacity="0.95"/>
+                
+                <!-- Letter T (top right) -->
+                <path d="M125 45
+                         Q115 40, 120 55
+                         Q130 70, 145 65
+                         Q155 60, 150 45
+                         Q145 30, 130 35
+                         Q120 40, 125 45" 
+                      fill="#e8e8e8" opacity="0.95"/>
+                
+                <!-- Small droplet in T -->
+                <circle cx="140" cy="50" r="4" fill="#e8e8e8" opacity="0.95"/>
+                
+                <!-- Letter R (bottom left) -->
+                <path d="M45 115
+                         Q35 110, 40 125
+                         Q50 140, 70 135
+                         Q85 130, 80 115
+                         Q75 100, 60 105
+                         Q45 110, 45 115" 
+                      fill="#e8e8e8" opacity="0.95"/>
+                
+                <!-- Letter S (bottom right) -->
+                <path d="M115 115
+                         Q105 110, 110 125
+                         Q120 140, 140 135
+                         Q155 130, 150 115
+                         Q145 100, 130 105
+                         Q115 110, 115 115" 
+                      fill="#e8e8e8" opacity="0.95"/>
+                
+                <!-- Studio text -->
+                <text x="140" y="190" 
+                      font-family="cursive" 
+                      font-size="20" 
+                      fill="url(#ptrsGradient)" 
+                      font-style="italic"
+                      opacity="0.9">Studio</text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Music Control -->
+    <button class="music-control" id="musicControl">
+        <i class="fas fa-music"></i>
+    </button>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots" id="navDots">
+        <div class="nav-dot active" data-section="0"></div>
+        <div class="nav-dot" data-section="1"></div>
+        <div class="nav-dot" data-section="2"></div>
+        <div class="nav-dot" data-section="3"></div>
+        <div class="nav-dot" data-section="4"></div>
+        <div class="nav-dot" data-section="5"></div>
+        <div class="nav-dot" data-section="6"></div>
+        <div class="nav-dot" data-section="7"></div>
+    </div>
+
+    <!-- Cover Section -->
+    <div class="section cover" id="coverSection">
+        <div class="cover-content">
+            <div class="date-header">OKTOBER 18 • 2025</div>
+            <h1 class="couple-names">
+                Fian<br>
+                &<br>
+                Putri
+            </h1>
+            <div class="wedding-text">WE ARE GETTING MARRIED</div>
+            <button class="open-btn" onclick="openInvitation()">
+                <i class="fas fa-heart"></i> Open Invitation
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Couple Photos Section -->
+        <div class="section couple-photos">
+            <h2>OUR MOMENTS</h2>
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <div class="photo-placeholder"></div>
+                    <h3>Our Journey Begins</h3>
+                    <p>From friends to soulmates</p>
+                </div>
+                <div class="photo-item">
+                    <div class="photo-placeholder"></div>
+                    <h3>Perfect Moments</h3>
+                    <p>Creating memories together</p>
+                </div>
+                <div class="photo-item">
+                    <div class="photo-placeholder"></div>
+                    <h3>Forever & Always</h3>
+                    <p>Ready to say "I do"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Love Story Timeline -->
+        <div class="section timeline">
+            <h2>OUR LOVE STORY</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">August 2019</div>
+                        <div class="timeline-text">
+                            Semua berawal di bangku SMA, kami masuk di sekolah yang sama
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">June 2022</div>
+                        <div class="timeline-text">
+                            Berpisah karena berbeda kampus, tapi cinta tetap bersemi
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">March 2023</div>
+                        <div class="timeline-text">
+                            Bekerja paruh waktu, membuat kami dipertemukan kembali tanpa sengaja
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">May 2023</div>
+                        <div class="timeline-text">
+                            Akhirnya kami memutuskan untuk bersama selamanya
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Event Details -->
+        <div class="section event-details">
+            <h2>SAVE THE DATE</h2>
+            <div class="events-container">
+                <div class="event-card">
+                    <div class="event-title">AKAD NIKAH</div>
+                    <div class="event-time">08:00 WIB - Selesai</div>
+                    <div class="event-date">17 • 10 • 2025</div>
+                    <div class="countdown" id="countdown1">
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="days1">0</span>
+                            <span class="countdown-label">Days</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="hours1">0</span>
+                            <span class="countdown-label">Hours</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="minutes1">0</span>
+                            <span class="countdown-label">Minutes</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="seconds1">0</span>
+                            <span class="countdown-label">Seconds</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-title">RECEPTION</div>
+                    <div class="event-time">10:00 WIB - Selesai</div>
+                    <div class="event-date">18 • 10 • 2025</div>
+                    <div class="countdown" id="countdown2">
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="days2">0</span>
+                            <span class="countdown-label">Days</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="hours2">0</span>
+                            <span class="countdown-label">Hours</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="minutes2">0</span>
+                            <span class="countdown-label">Minutes</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="seconds2">0</span>
+                            <span class="countdown-label">Seconds</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Location with Google Maps -->
+        <div class="section location">
+            <h2>VENUE LOCATION</h2>
+            <div class="location-card">
+                <div class="location-name">RUMAH PENGANTIN WANITA</div>
+                <div class="location-address">
+                    Jalan Raya Ahmad Yani RT. 1 RW. 3 Kasiyan, Pohkecik, Kec. Dlanggu,<br>
+                    Kabupaten Mojokerto, Jawa Timur 61317
+                </div>
+                
+                <div class="map-container">
+                    <iframe 
+                        class="map-frame"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126459.2834!2d112.2345!3d-7.5678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e786b1234567890%3A0x1234567890abcdef!2sJl.%20Raya%20Ahmad%20Yani%2C%20Kasiyan%2C%20Pohkecik%2C%20Kec.%20Dlanggu%2C%20Kabupaten%20Mojokerto%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1632123456789!5m2!1sid!2sid&q=Jalan+Raya+Ahmad+Yani+RT+1+RW+3+Kasiyan+Pohkecik+Dlanggu+Mojokerto+Jawa+Timur"
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                
+                <button class="directions-btn" onclick="openGoogleMaps()">
+                    <i class="fas fa-map-marker-alt"></i> Get Directions
+                </button>
+            </div>
+        </div>
+
+        <!-- RSVP -->
+        <div class="section rsvp">
+            <h2>SHARE YOUR BLESSING</h2>
+            <div class="rsvp-form">
+                <form id="rsvpForm">
+                    <div class="form-group">
+                        <label for="guestName">Name</label>
+                        <input type="text" id="guestName" name="guestName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="attendance">Attendance</label>
+                        <select id="attendance" name="attendance" required>
+                            <option value="">Select your attendance</option>
+                            <option value="attending">I'm planning to attend</option>
+                            <option value="not-attending">I can't attend</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="guestMessage">Message</label>
+                        <textarea id="guestMessage" name="guestMessage" placeholder="Write your wishes for us..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Wishes
+                    </button>
+                </form>
+                
+                <div id="guestResponses">
+                    <h3>Guest Responses (<span id="responseCount">0</span>)</h3>
+                    <div id="responsesList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wedding Gift -->
+        <div class="section gift-info">
+            <div class="gift-content">
+                <h2>WEDDING GIFT</h2>
+                <div class="gift-message">
+                    Your presence at our wedding is the greatest gift of all. 
+                    However, if you wish to honor us with a gift, a monetary 
+                    gift would be greatly appreciated.
+                </div>
+                
+                <div class="bank-info">
+                    <div class="bank-name">Bank Mandiri</div>
+                    <div class="account-number">1231231XXX</div>
+                    <div class="account-name">A.N: LINKUNDANGAN</div>
+                    <button class="copy-btn" onclick="copyAccountNumber('1231231XXX')">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+                
+                <div class="bank-info">
+                    <div class="bank-name">BCA DIGITAL/BLU</div>
+                    <div class="account-number">0857XXXXXXX</div>
+                    <div class="account-name">A.N: LINKUNDANGAN</div>
+                    <button class="copy-btn" onclick="copyAccountNumber('0857XXXXXXX')">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thank You -->
+        <div class="section thank-you">
+            <h2>THANK YOU</h2>
+            <div class="thank-you-message">
+                for being part of our lives and supporting us through our journey.<br><br>
+                We were so blessed to have you celebrate and be a part of our wedding day.
+            </div>
+            <div class="couple-signature">
+                See you!<br>
+                ~ Fian & Putri ~
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentSection = 0;
+        const sections = document.querySelectorAll('.section');
+        const navDots = document.querySelectorAll('.nav-dot');
+        let isPlaying = false;
+        let guestResponses = [];
+
+        // Particle System
+        function createParticleSystem() {
+            const particleSystem = document.getElementById('particleSystem');
+            
+            setInterval(() => {
+                if (document.querySelectorAll('.particle').length < 50) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    particle.style.animationDelay = Math.random() * 2 + 's';
+                    particleSystem.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        if (particle.parentNode) {
+                            particle.parentNode.removeChild(particle);
+                        }
+                    }, 20000);
+                }
+            }, 300);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Start particle system
+            createParticleSystem();
+            
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 2000);
+            
+            // Start countdown
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // Load saved responses
+            loadGuestResponses();
+            
+            // Add scroll effects
+            initScrollEffects();
+        });
+
+        // Scroll effects for enhanced animations
+        function initScrollEffects() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.timeline-item, .event-card, .photo-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(50px)';
+                observer.observe(el);
+            });
+        }
+
+        // Open invitation function
+        function openInvitation() {
+            document.getElementById('coverSection').style.display = 'none';
+            document.getElementById('mainContent').classList.add('active');
+            currentSection = 1;
+            updateNavigation();
+            
+            // Start background music (placeholder)
+            toggleMusic();
+            
+            // Add opening animation
+            document.body.style.background = 'linear-gradient(135deg, #0a0a0a, #1a1a1a, #0a0a0a)';
+        }
+
+        // Navigation
+        navDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                if (index === 0) return;
+                
+                const targetSection = document.querySelectorAll('.main-content .section')[index - 1];
+                targetSection.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                currentSection = index;
+                updateNavigation();
+            });
+        });
+
+        function updateNavigation() {
+            navDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSection);
+            });
+        }
+
+        // Scroll detection for navigation
+        window.addEventListener('scroll', () => {
+            if (document.getElementById('mainContent').classList.contains('active')) {
+                const mainSections = document.querySelectorAll('.main-content .section');
+                let current = 1;
+                
+                mainSections.forEach((section, index) => {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+                        current = index + 1;
+                    }
+                });
+                
+                if (current !== currentSection) {
+                    currentSection = current;
+                    updateNavigation();
+                }
+            }
+        });
+
+        // Music control with enhanced effects
+        function toggleMusic() {
+            const musicBtn = document.getElementById('musicControl');
+            isPlaying = !isPlaying;
+            
+            if (isPlaying) {
+                musicBtn.classList.add('playing');
+                musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                // Add visual feedback
+                musicBtn.style.boxShadow = '0 0 30px rgba(199, 62, 71, 0.8)';
+            } else {
+                musicBtn.classList.remove('playing');
+                musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+                musicBtn.style.boxShadow = '0 4px 15px rgba(199, 62, 71, 0.4)';
+            }
+        }
+
+        document.getElementById('musicControl').addEventListener('click', toggleMusic);
+
+        // Enhanced countdown functionality
+        function updateCountdown() {
+            const akadDate = new Date('2025-10-17T08:00:00').getTime();
+            const receptionDate = new Date('2025-10-18T10:00:00').getTime();
+            const now = new Date().getTime();
+
+            // Akad countdown
+            const akadDistance = akadDate - now;
+            updateCountdownDisplay(akadDistance, '1');
+
+            // Reception countdown  
+            const receptionDistance = receptionDate - now;
+            updateCountdownDisplay(receptionDistance, '2');
+        }
+
+        function updateCountdownDisplay(distance, suffix) {
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById(`days${suffix}`).textContent = days > 0 ? days : 0;
+            document.getElementById(`hours${suffix}`).textContent = hours > 0 ? hours : 0;
+            document.getElementById(`minutes${suffix}`).textContent = minutes > 0 ? minutes : 0;
+            document.getElementById(`seconds${suffix}`).textContent = seconds > 0 ? seconds : 0;
+        }
+
+        // Google Maps integration
+        function openGoogleMaps() {
+            const url = `https://maps.app.goo.gl/YYaFu48zF4QvwR1s8`;
+            window.open(url, '_blank');
+            
+            // Add click effect
+            const btn = event.target.closest('.directions-btn');
+            btn.style.transform = 'translateY(0) scale(0.98)';
+            setTimeout(() => {
+                btn.style.transform = 'translateY(-3px) scale(1.05)';
+            }, 150);
+        }
+
+        // Enhanced copy functionality
+        function copyAccountNumber(accountNumber) {
+            navigator.clipboard.writeText(accountNumber).then(() => {
+                showNotification(`Account number ${accountNumber} copied! 💰`, 'success');
+                
+                // Add visual feedback to the button
+                const buttons = document.querySelectorAll('.copy-btn');
+                buttons.forEach(btn => {
+                    if (btn.onclick && btn.onclick.toString().includes(accountNumber)) {
+                        btn.style.background = 'rgba(0, 255, 0, 0.3)';
+                        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                        setTimeout(() => {
+                            btn.style.background = 'rgba(255,255,255,0.2)';
+                            btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                        }, 2000);
+                    }
+                });
+            }).catch(() => {
+                showNotification('Failed to copy. Please copy manually.', 'error');
+            });
+        }
+
+        // Enhanced RSVP Form handling
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const response = {
+                id: Date.now(),
+                name: formData.get('guestName'),
+                attendance: formData.get('attendance'),
+                message: formData.get('guestMessage'),
+                timestamp: new Date().toLocaleDateString('id-ID', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            
+            // Add to responses
+            guestResponses.unshift(response);
+            saveGuestResponses();
+            displayGuestResponses();
+            
+            // Reset form with animation
+            e.target.reset();
+            
+            // Show success message with enhanced effect
+            showNotification('Thank you for your response! Your wishes mean the world to us! 💕✨', 'success');
+            
+            // Add confetti effect
+            createConfettiEffect();
+        });
+
+        // Confetti effect for form submission
+        function createConfettiEffect() {
+            const colors = ['#c73e47', '#8b2635', '#ffffff', '#ff1744'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.zIndex = '9999';
+                    confetti.style.animation = 'confettiFall 3s linear forwards';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        if (confetti.parentNode) {
+                            confetti.parentNode.removeChild(confetti);
+                        }
+                    }, 3000);
+                }, i * 30);
+            }
+        }
+
+        // Guest responses management
+        function loadGuestResponses() {
+            const saved = localStorage.getItem('weddingGuestResponses_FianPutri');
+            if (saved) {
+                guestResponses = JSON.parse(saved);
+                displayGuestResponses();
+            }
+        }
+
+        function saveGuestResponses() {
+            localStorage.setItem('weddingGuestResponses_FianPutri', JSON.stringify(guestResponses));
+        }
+
+        function displayGuestResponses() {
+            const responsesList = document.getElementById('responsesList');
+            const responseCount = document.getElementById('responseCount');
+            
+            responseCount.textContent = guestResponses.length;
+            
+            if (guestResponses.length === 0) {
+                responsesList.innerHTML = '<p style="text-align: center; color: rgba(255,255,255,0.6); font-style: italic; padding: 20px;">No responses yet. Be the first to share your wishes! ✨</p>';
+                return;
+            }
+            
+            responsesList.innerHTML = guestResponses.slice(0, 10).map(response => `
+                <div style="background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(199, 62, 71, 0.1)); 
+                           padding: 20px; border-radius: 15px; margin-bottom: 15px; 
+                           box-shadow: 0 5px 15px rgba(199, 62, 71, 0.2);
+                           border: 1px solid rgba(199, 62, 71, 0.3);
+                           backdrop-filter: blur(10px);
+                           transition: all 0.3s ease;
+                           cursor: pointer;"
+                     onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 25px rgba(199, 62, 71, 0.3)'"
+                     onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(199, 62, 71, 0.2)'">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <strong style="color: #fff; text-shadow: 0 0 10px rgba(199, 62, 71, 0.3);">${response.name}</strong>
+                        <small style="color: rgba(255,255,255,0.7);">${response.timestamp}</small>
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <span style="background: ${response.attendance === 'attending' ? 
+                                    'linear-gradient(45deg, rgba(0, 255, 0, 0.3), rgba(0, 200, 0, 0.3))' : 
+                                    'linear-gradient(45deg, rgba(255, 0, 0, 0.3), rgba(200, 0, 0, 0.3))'}; 
+                                     color: ${response.attendance === 'attending' ? '#90EE90' : '#FFB6C1'}; 
+                                     padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;
+                                     border: 1px solid ${response.attendance === 'attending' ? 
+                                         'rgba(0, 255, 0, 0.4)' : 'rgba(255, 0, 0, 0.4)'};
+                                     backdrop-filter: blur(5px);
+                                     text-shadow: 0 0 5px rgba(255,255,255,0.3);">
+                            ${response.attendance === 'attending' ? '✅ Will Attend' : '❌ Cannot Attend'}
+                        </span>
+                    </div>
+                    ${response.message ? 
+                        `<p style="color: rgba(255,255,255,0.9); line-height: 1.6; font-style: italic; 
+                                   text-shadow: 0 1px 2px rgba(0,0,0,0.3);">
+                            "💝 ${response.message}"
+                         </p>` : ''}
+                </div>
+            `).join('');
+            
+            if (guestResponses.length > 10) {
+                responsesList.innerHTML += 
+                    `<p style="text-align: center; color: rgba(255,255,255,0.7); margin-top: 15px; 
+                              text-shadow: 0 0 10px rgba(199, 62, 71, 0.3);">
+                        And ${guestResponses.length - 10} more beautiful responses... 🌟
+                     </p>`;
+            }
+        }
+
+        // Enhanced notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            
+            let bgGradient, textColor, icon;
+            switch(type) {
+                case 'success':
+                    bgGradient = 'linear-gradient(45deg, rgba(0, 255, 0, 0.9), rgba(0, 200, 0, 0.9))';
+                    textColor = '#ffffff';
+                    icon = '✅';
+                    break;
+                case 'error':
+                    bgGradient = 'linear-gradient(45deg, rgba(255, 0, 0, 0.9), rgba(200, 0, 0, 0.9))';
+                    textColor = '#ffffff';
+                    icon = '❌';
+                    break;
+                default:
+                    bgGradient = 'linear-gradient(45deg, rgba(199, 62, 71, 0.9), rgba(139, 38, 53, 0.9))';
+                    textColor = '#ffffff';
+                    icon = 'ℹ️';
+            }
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${bgGradient};
+                color: ${textColor};
+                padding: 20px 25px;
+                border-radius: 15px;
+                font-weight: bold;
+                z-index: 10000;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                animation: slideInRight 0.5s ease;
+                max-width: 350px;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255,255,255,0.2);
+                text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            `;
+            notification.innerHTML = `${icon} ${message}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.5s ease';
+                setTimeout(() => notification.remove(), 500);
+            }, 4000);
+        }
+
+        // Add enhanced slide animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+            @keyframes confettiFall {
+                to {
+                    transform: translateY(100vh) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Enhanced keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('mainContent').classList.contains('active')) {
+                switch(e.key) {
+                    case 'ArrowUp':
+                        if (currentSection > 1) {
+                            const prevSection = document.querySelectorAll('.main-content .section')[currentSection - 2];
+                            prevSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                        break;
+                    case 'ArrowDown':
+                        const mainSections = document.querySelectorAll('.main-content .section');
+                        if (currentSection < mainSections.length) {
+                            const nextSection = mainSections[currentSection];
+                            nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                        break;
+                    case 'Escape':
+                        // Optional: Return to cover
+                        break;
+                }
+            }
+        });
+
+        // Add mouse wheel smooth scrolling enhancement
+        let isScrolling = false;
+        window.addEventListener('wheel', function(e) {
+            if (isScrolling) return;
+            
+            const delta = e.deltaY;
+            if (Math.abs(delta) > 50) {
+                isScrolling = true;
+                setTimeout(() => {
+                    isScrolling = false;
+                }, 1000);
+            }
+        }, { passive: true });
+
+        // Auto-save form data
+        const formInputs = document.querySelectorAll('#rsvpForm input, #rsvpForm select, #rsvpForm textarea');
+        formInputs.forEach(input => {
+            input.addEventListener('input', function() {
+                localStorage.setItem(`rsvp_${this.name}`, this.value);
+            });
+            
+            // Restore saved data
+            const saved = localStorage.getItem(`rsvp_${input.name}`);
+            if (saved) {
+                input.value = saved;
+            }
+        });
+
+        // Clear saved form data on successful submit
+        document.getElementById('rsvpForm').addEventListener('submit', function() {
+            formInputs.forEach(input => {
+                localStorage.removeItem(`rsvp_${input.name}`);
+            });
+        });
+    </script>
+</body>
+</html>
